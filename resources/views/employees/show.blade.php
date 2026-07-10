@@ -9,14 +9,28 @@
 
 <div class="card mb-4">
     <div class="card-body">
-        <div class="d-flex align-items-center mb-4">
-            <div class="rounded-circle d-flex align-items-center justify-content-center me-3 text-white fw-bold fs-4"
-                 style="width:60px;height:60px;background-color:#20c997;flex-shrink:0;">
-                {{ strtoupper(substr($employee->name, 0, 1)) }}
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div class="d-flex align-items-center">
+                <div class="rounded-circle d-flex align-items-center justify-content-center me-3 text-white fw-bold fs-4"
+                     style="width:60px;height:60px;background-color:#20c997;flex-shrink:0;">
+                    {{ strtoupper(substr($employee->name, 0, 1)) }}
+                </div>
+                <div>
+                    <h3 class="mb-0 fw-bold">{{ $employee->name }}</h3>
+                    <span class="text-muted small">{{ $employee->email }}</span>
+                </div>
             </div>
-            <div>
-                <h3 class="mb-0 fw-bold">{{ $employee->name }}</h3>
-                <span class="text-muted small">{{ $employee->email }}</span>
+            <div class="d-flex gap-2">
+                <a href="{{ route('employees.edit', $employee) }}" class="btn btn-outline-warning">
+                    <i class="bi bi-pencil me-1"></i>Edit
+                </a>
+                <form action="{{ route('employees.destroy', $employee) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this employee?')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Delete
+                    </button>
+                </form>
             </div>
         </div>
 

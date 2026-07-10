@@ -8,7 +8,12 @@
         <h2 class="mb-0 fw-bold"><i class="bi bi-buildings me-2 text-primary"></i>Companies</h2>
         <p class="text-muted mb-0 small">All registered companies</p>
     </div>
-    <span class="badge bg-primary fs-6">{{ $companies->count() }} total</span>
+    <div class="d-flex gap-2 align-items-center">
+        <span class="badge bg-secondary-subtle text-secondary border fs-6 me-2">{{ $companies->count() }} total</span>
+        <a href="{{ route('companies.create') }}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Add Company
+        </a>
+    </div>
 </div>
 
 <div class="card">
@@ -38,9 +43,21 @@
                             <span class="badge bg-secondary">{{ $company->offices->count() }}</span>
                         </td>
                         <td class="text-end pe-4">
-                            <a href="{{ route('companies.show', $company) }}" class="btn btn-sm btn-outline-primary">
-                                <i class="bi bi-eye me-1"></i>View Details
-                            </a>
+                            <div class="d-flex justify-content-end gap-1">
+                                <a href="{{ route('companies.show', $company) }}" class="btn btn-sm btn-outline-primary" title="View Details">
+                                    <i class="bi bi-eye me-1"></i>View
+                                </a>
+                                <a href="{{ route('companies.edit', $company) }}" class="btn btn-sm btn-outline-warning" title="Edit">
+                                    <i class="bi bi-pencil me-1"></i>Edit
+                                </a>
+                                <form action="{{ route('companies.destroy', $company) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this company? All associated offices, departments, teams, and employees will be deleted!')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                                        <i class="bi bi-trash me-1"></i>Delete
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                     @empty

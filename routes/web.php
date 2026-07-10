@@ -12,9 +12,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::resource('companies',    CompanyController::class)->only(['index', 'show']);
-Route::resource('offices',      OfficeController::class)->only(['index', 'show']);
-Route::resource('designations', DesignationController::class)->only(['index', 'show']);
-Route::resource('departments',  DepartmentController::class)->only(['index', 'show']);
-Route::resource('teams',        TeamController::class)->only(['index', 'show']);
-Route::resource('employees',    EmployeeController::class)->only(['index', 'show']);
+Route::resource('companies',    CompanyController::class);
+Route::resource('offices',      OfficeController::class);
+Route::resource('designations', DesignationController::class);
+Route::resource('departments',  DepartmentController::class);
+Route::resource('teams',        TeamController::class);
+Route::resource('employees',    EmployeeController::class);

@@ -9,13 +9,27 @@
 
 <div class="card mb-4">
     <div class="card-body">
-        <div class="d-flex align-items-center mb-3">
-            <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
-                <i class="bi bi-buildings fs-4 text-primary"></i>
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="d-flex align-items-center">
+                <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                    <i class="bi bi-buildings fs-4 text-primary"></i>
+                </div>
+                <div>
+                    <h3 class="mb-0 fw-bold">{{ $company->name }}</h3>
+                    <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle">{{ $company->industry }}</span>
+                </div>
             </div>
-            <div>
-                <h3 class="mb-0 fw-bold">{{ $company->name }}</h3>
-                <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle">{{ $company->industry }}</span>
+            <div class="d-flex gap-2">
+                <a href="{{ route('companies.edit', $company) }}" class="btn btn-outline-warning">
+                    <i class="bi bi-pencil me-1"></i>Edit
+                </a>
+                <form action="{{ route('companies.destroy', $company) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this company? All associated offices, departments, teams, and employees will be deleted!')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Delete
+                    </button>
+                </form>
             </div>
         </div>
         <div class="row g-3 mt-1">

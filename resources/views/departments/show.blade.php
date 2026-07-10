@@ -9,18 +9,32 @@
 
 <div class="card mb-4">
     <div class="card-body">
-        <div class="d-flex align-items-center mb-3">
-            <div class="bg-danger bg-opacity-10 rounded-circle p-3 me-3">
-                <i class="bi bi-diagram-3 fs-4 text-danger"></i>
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="d-flex align-items-center">
+                <div class="bg-danger bg-opacity-10 rounded-circle p-3 me-3">
+                    <i class="bi bi-diagram-3 fs-4 text-danger"></i>
+                </div>
+                <div>
+                    <h3 class="mb-0 fw-bold">{{ $department->name }}</h3>
+                    <span class="text-muted small">
+                        <i class="bi bi-geo-alt me-1"></i>
+                        <a href="{{ route('offices.show', $department->office) }}" class="text-decoration-none text-muted">
+                            {{ $department->office->name }}
+                        </a>
+                    </span>
+                </div>
             </div>
-            <div>
-                <h3 class="mb-0 fw-bold">{{ $department->name }}</h3>
-                <span class="text-muted small">
-                    <i class="bi bi-geo-alt me-1"></i>
-                    <a href="{{ route('offices.show', $department->office) }}" class="text-decoration-none text-muted">
-                        {{ $department->office->name }}
-                    </a>
-                </span>
+            <div class="d-flex gap-2">
+                <a href="{{ route('departments.edit', $department) }}" class="btn btn-outline-warning">
+                    <i class="bi bi-pencil me-1"></i>Edit
+                </a>
+                <form action="{{ route('departments.destroy', $department) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this department? All associated teams and employees will be deleted!')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Delete
+                    </button>
+                </form>
             </div>
         </div>
         <div class="row g-3 mt-1">
